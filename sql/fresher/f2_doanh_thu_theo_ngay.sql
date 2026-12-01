@@ -1,10 +1,9 @@
--- F2. Doanh thu theo ngày chiếu (xem đề). Viết MỘT câu SELECT bên dưới, kết thúc bằng dấu ;
-select s.show_date as "ngay_chieu",
-       coalesce(sum(b.quantity), 0) as "so_luot_dat_ve",
-       coalesce(sum(b.total_amount), 0) as "doanh_thu"
-from movies m
-         left join showtimes s on s.movie_id = m.id
-         left join bookings b on b.showtime_id = s.id
-    and b.status = upper('CONFIRMED')
-group by s.show_date
-order by s.show_date asc;
+-- F2. Doanh thu theo ngày chiếu
+SELECT CAST(s.start_time AS DATE) AS ngay,
+       COUNT(b.id)                AS so_luot_dat,
+       SUM(b.total_amount)        AS doanh_thu
+FROM bookings b
+         JOIN showtimes s ON s.id = b.showtime_id
+WHERE b.status = 'CONFIRMED'
+GROUP BY CAST(s.start_time AS DATE)
+ORDER BY ngay ASC;

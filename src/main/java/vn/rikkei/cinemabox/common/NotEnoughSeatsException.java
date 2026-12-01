@@ -1,0 +1,8 @@
+package vn.rikkei.cinemabox.common;
+
+/** Suất chiếu không đủ ghế. Chuyển thành 409 NOT_ENOUGH_SEATS. */
+public class NotEnoughSeatsException extends RuntimeException {
+    public NotEnoughSeatsException(String message) {
+        super(message);
+    }
+}

@@ -1,11 +1,13 @@
--- F1. Lệnh CREATE TABLE refunds (xem đề). Chỉ tạo bảng refunds, không sửa bảng có sẵn.
-create table refunds (
-                         id bigint auto_increment primary key,
-                         booking_id bigint not null,
-                         amount bigint check ( amount > 0),
-                         reason varchar(255) not null,
-                         status varchar(20) not null check (status in ('PENDING', 'APPROVED', 'REJECTED')),
-                         created_at timestamp not null default current_timestamp,
-                         constraint fk_refunds_booking foreign key (booking_id) references bookings (id),
-
+-- F1. Bảng yêu cầu hoàn tiền
+CREATE TABLE refunds (
+    id         BIGINT       AUTO_INCREMENT PRIMARY KEY,
+    booking_id BIGINT       NOT NULL,
+    amount     BIGINT       NOT NULL,
+    reason     VARCHAR(200) NOT NULL,
+    status     VARCHAR(20)  NOT NULL DEFAULT 'PENDING',
+    created_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_refunds_booking FOREIGN KEY (booking_id) REFERENCES bookings (id),
+    CONSTRAINT uq_refunds_booking UNIQUE (booking_id),
+    CONSTRAINT ck_refunds_amount  CHECK (amount > 0),
+    CONSTRAINT ck_refunds_status  CHECK (status IN ('PENDING', 'APPROVED', 'REJECTED'))
 );
