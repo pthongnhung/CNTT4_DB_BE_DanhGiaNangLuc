@@ -10,6 +10,7 @@ import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 /**
  * Xử lý lỗi tập trung: chuyển exception thành ApiError.
@@ -47,5 +48,12 @@ public class GlobalExceptionHandler {
                                              HttpServletRequest req, List<ApiError.FieldViolation> details) {
         ApiError body = ApiError.of(status.value(), error, message, req.getRequestURI(), details);
         return ResponseEntity.status(status).body(body);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ApiError> handleWrongType(
+            MethodArgumentTypeMismatchException ex, HttpServletRequest req) {
+        return build(HttpStatus.BAD_REQUEST, "BAD_REQUEST",
+                "Tham số sai kiểu: " + ex.getName(), req, List.of());
     }
 }
